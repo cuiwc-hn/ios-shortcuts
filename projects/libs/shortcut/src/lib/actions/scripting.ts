@@ -119,7 +119,7 @@ export function ifContains(
 /** If the input number is less than the given number. */
 export function ifLessThan(
   input: Reference,
-  value: number | Reference,
+  value: number | TextTemplate,
   steps: Step[],
   { otherwise }: { otherwise?: Step[] } = {},
 ): Block {
@@ -128,6 +128,7 @@ export function ifLessThan(
     {
       WFCondition: CONDITION_IS_LESS_THAN,
       WFInput: { Type: 'Variable', Variable: input },
+      // A variable threshold must ride in a text token; a bare attachment leaves the field empty on device.
       WFNumberValue: typeof value === 'number' ? String(value) : value,
     },
     [{ steps }, ...(otherwise === undefined ? [] : [{ marker: {}, steps: otherwise }])],

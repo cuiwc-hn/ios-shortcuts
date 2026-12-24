@@ -96,7 +96,7 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       ifContains(FLAG, text`${TODAY}`, [exit()]),
       distance,
       setVariable(DISTANCE, outputOf(distance)),
-      ifLessThan(DISTANCE, THRESHOLD_KM, [
+      ifLessThan(DISTANCE, text`${THRESHOLD_KM}`, [
         showNotification({
           title: '已到公司',
           body: '正在打开 E-Mobile7；若手机锁屏请解锁，2 分钟后自动重试。',
