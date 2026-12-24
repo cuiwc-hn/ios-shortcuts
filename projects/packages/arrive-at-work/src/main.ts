@@ -25,7 +25,6 @@ import {
 const TODAY = variable('今天');
 const FLAG = variable('标志');
 const DISTANCE_SHORTCUT = variable('距离指令名');
-const THRESHOLD_KM = variable('阈值公里');
 const DISTANCE = variable('距离');
 const FLAG_FILE = 'work-flag.txt';
 const TARGET_APP = 'com.weaver.emobile7';
@@ -40,7 +39,6 @@ const TARGET_APP = 'com.weaver.emobile7';
  */
 export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const distanceShortcutName = textAction('获取离公司距离');
-  const thresholdKm = textAction('0.8');
   const todayText = textAction(text`${TODAY}`);
   const now = currentDate();
   const today = formatDate(outputOf(now), 'yyyy-MM-dd');
@@ -67,13 +65,6 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
           ParameterKey: 'WFTextActionText',
           Text: '你手机上获取离公司距离的快捷指令名称',
         },
-        {
-          step: thresholdKm,
-          Category: 'Parameter',
-          DefaultValue: '0.8',
-          ParameterKey: 'WFTextActionText',
-          Text: '到达阈值（公里）：距离小于此值视为已到公司',
-        },
       ],
       WFQuickActionSurfaces: [],
       WFWorkflowHasOutputFallback: false,
@@ -82,9 +73,7 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
     [
       comment(`到公司检查 v${version}：工作日 8:15-8:27 每 2 分钟触发；到公司后打开 E-Mobile7，每天只成功一次。`),
       distanceShortcutName,
-      thresholdKm,
       setVariable(DISTANCE_SHORTCUT, outputOf(distanceShortcutName)),
-      setVariable(THRESHOLD_KM, outputOf(thresholdKm)),
       now,
       today,
       setVariable(TODAY, outputOf(today)),
@@ -96,7 +85,7 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       ifContains(FLAG, text`${TODAY}`, [exit()]),
       distance,
       setVariable(DISTANCE, outputOf(distance)),
-      ifLessThan(DISTANCE, text`${THRESHOLD_KM}`, [
+      ifLessThan(DISTANCE, 0.8, [
         showNotification({
           title: '已到公司',
           body: '正在打开 E-Mobile7；若手机锁屏请解锁，2 分钟后自动重试。',
