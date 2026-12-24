@@ -56,9 +56,20 @@ describe('attach-release-asset', () => {
 
   beforeEach(async () => {
     root = await mkdtemp(join(tmpdir(), 'attach-release-asset-spec-'));
+    process.env['GITHUB_REPOSITORY'] = 'cuiwc-hn/ios-shortcuts';
+    process.env['GH_TOKEN'] = 'test-token';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/releases/tags/')
+          ? new Response(JSON.stringify({ id: 42, assets: [] }), { status: 200 })
+          : new Response('{}', { status: 201 }),
+      ),
+    );
   });
 
   afterEach(async () => {
+    vi.unstubAllGlobals();
     await rm(root, { recursive: true, force: true });
   });
 
@@ -67,10 +78,12 @@ describe('attach-release-asset', () => {
       answer(root);
 
       expect(await attachReleaseAsset(root, TAG)).toBe(join(root, 'dist/ai-response/AI.Response.shortcut'));
-      expect(toCalls().slice(3)).toEqual([
-        'pnpm exec nx run ai-response:sign:ci -- --version 0.2.3',
-        `gh release upload ${TAG} ${join(root, 'dist/ai-response/AI.Response.shortcut')}`,
-        'gh workflow run sync-readme.yaml',
+      expect(toCalls().slice(3)).toEqual(['pnpm exec nx run ai-response:sign:ci -- --version 0.2.3']);
+      const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+      expect(urls).toEqual([
+        `https://api.github.com/repos/cuiwc-hn/ios-shortcuts/releases/tags/${encodeURIComponent(TAG)}`,
+        'https://uploads.github.com/repos/cuiwc-hn/ios-shortcuts/releases/42/assets?name=AI.Response.shortcut',
+        'https://api.github.com/repos/cuiwc-hn/ios-shortcuts/actions/workflows/sync-readme.yaml/dispatches',
       ]);
     });
 
@@ -78,7 +91,7 @@ describe('attach-release-asset', () => {
       answer(root, { head: '57d08a0e4f6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d' });
 
       await expect(attachReleaseAsset(root, TAG)).rejects.toThrow(`HEAD is not ${TAG}`);
-      expect(toCalls()).not.toContain('gh workflow run sync-readme.yaml');
+      expect(fetch).not.toHaveBeenCalled();
     });
 
     it('should refuse a working tree with changes, which the release does not hold', async () => {
@@ -91,7 +104,7 @@ describe('attach-release-asset', () => {
       answer(root);
 
       await expect(attachReleaseAsset(root, 'release/translate-text/0.2.4')).rejects.toThrow('did not write');
-      expect(toCalls().some((call) => call.startsWith('gh release upload'))).toBe(false);
+      expect(fetch).not.toHaveBeenCalled();
     });
   });
 });
