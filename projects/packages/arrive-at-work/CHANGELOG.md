@@ -1,3 +1,13 @@
+## 0.1.5 (2026-12-24)
+
+### 🩹 Fixes
+
+- **arrive-at-work:** pass the threshold variable as a text token in the distance check ([3425559](https://github.com/cuiwc-hn/ios-shortcuts/commit/3425559))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.4 (2026-12-24)
 
 ### 🩹 Fixes
