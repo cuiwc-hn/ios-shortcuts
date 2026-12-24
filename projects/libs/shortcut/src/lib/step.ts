@@ -13,8 +13,21 @@ export interface TextTemplate {
   segments: (string | Reference)[];
 }
 
+/** A variable-picker parameter value, e.g. a conditional's WFInput: `{Type: Variable, Variable: <attachment>}`. */
+export interface PickerReference {
+  readonly [TOKEN]: 'picker';
+  reference: Reference;
+}
+
 export type ParameterValue =
-  string | number | boolean | Reference | TextTemplate | ParameterValue[] | { [key: string]: ParameterValue };
+  | string
+  | number
+  | boolean
+  | Reference
+  | TextTemplate
+  | PickerReference
+  | ParameterValue[]
+  | { [key: string]: ParameterValue };
 
 export type Parameters = Record<string, ParameterValue>;
 
@@ -44,6 +57,10 @@ export type Step = Action | Block;
 
 export function isReference(value: unknown): value is Reference {
   return typeof value === 'object' && value !== null && TOKEN in value && value[TOKEN] === 'reference';
+}
+
+export function isPickerReference(value: unknown): value is PickerReference {
+  return typeof value === 'object' && value !== null && TOKEN in value && value[TOKEN] === 'picker';
 }
 
 export function isTextTemplate(value: unknown): value is TextTemplate {

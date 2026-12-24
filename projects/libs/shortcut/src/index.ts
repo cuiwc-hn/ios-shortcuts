@@ -13,6 +13,7 @@ export {
   type Action,
   type Block,
   type ParameterValue,
+  type PickerReference,
   type Parameters,
   type Reference,
   type Step,

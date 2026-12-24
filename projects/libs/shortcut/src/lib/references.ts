@@ -1,4 +1,4 @@
-import { type Reference, type Step, TOKEN, type TextTemplate, type VariableReference } from './step';
+import { type PickerReference, type Reference, type Step, TOKEN, type TextTemplate, type VariableReference } from './step';
 
 /** Declared once per shortcut, since `setVariable` takes the handle - a misspelled name then fails to compile. */
 export function variable(name: string): VariableReference {
@@ -37,4 +37,9 @@ export function text(literals: TemplateStringsArray, ...values: (Reference | str
   });
 
   return { [TOKEN]: 'text', segments: mergeText(segments) };
+}
+
+/** Wrap a reference for a variable-picker parameter, which serializes unlike a text attachment. */
+export function picker(reference: Reference): PickerReference {
+  return { [TOKEN]: 'picker', reference };
 }

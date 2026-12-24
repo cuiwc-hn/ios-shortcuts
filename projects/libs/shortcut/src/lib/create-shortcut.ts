@@ -6,6 +6,7 @@ import {
   type Reference,
   type Step,
   type TextTemplate,
+  isPickerReference,
   isReference,
   isTextTemplate,
 } from './step';
@@ -67,6 +68,10 @@ function toTokenString(template: TextTemplate, context: BuildContext): Record<st
 function resolveValue(value: ParameterValue, context: BuildContext): unknown {
   if (isReference(value)) {
     return { Value: toAttachment(value, context), WFSerializationType: 'WFTextTokenAttachment' };
+  }
+
+  if (isPickerReference(value)) {
+    return { Type: 'Variable', Variable: toAttachment(value.reference, context) };
   }
 
   if (isTextTemplate(value)) {
