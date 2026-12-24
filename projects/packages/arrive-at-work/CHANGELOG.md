@@ -1,3 +1,13 @@
+## 0.1.4 (2026-12-24)
+
+### 🩹 Fixes
+
+- **arrive-at-work:** create the flag file before reading it ([b499e60](https://github.com/cuiwc-hn/ios-shortcuts/commit/b499e60))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.3 (2026-12-24)
 
 This was a version bump only for arrive-at-work to align it with other projects, there were no code changes.
