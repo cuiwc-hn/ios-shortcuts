@@ -52,3 +52,22 @@ export function saveFile(path: string, content: Reference, { overwrite = true }:
     WFSaveFileOverwrite: overwrite,
   });
 }
+
+/**
+ * Append text to a file in the Shortcuts folder in iCloud Drive, creating it when missing.
+ * Appending nothing is the reliable way to ensure a flag file exists before reading it:
+ * Get File still errors on a missing file even with "Error If Not Found" switched off.
+ */
+export function appendFile(path: string, content: Reference): Action {
+  return rawAction(
+    'is.workflow.actions.file.append',
+    {
+      WFAppendFileWriteMode: 'Append',
+      WFAppendOnNewLine: false,
+      WFFilePath: path,
+      WFFileStorageService: 'iCloud Drive',
+      WFInput: content,
+    },
+    { outputName: 'Appended File' },
+  );
+}

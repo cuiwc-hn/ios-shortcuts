@@ -1,5 +1,6 @@
 import type { ShortcutContext, ShortcutWorkflow } from '@ios-shortcuts/builder';
 import {
+  appendFile,
   comment,
   createShortcut,
   currentDate,
@@ -43,6 +44,8 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const todayText = textAction(text`${TODAY}`);
   const now = currentDate();
   const today = formatDate(outputOf(now), 'yyyy-MM-dd');
+  const emptyText = textAction('');
+  const ensureFlagFile = appendFile(FLAG_FILE, outputOf(emptyText));
   const flagFile = getFile(FLAG_FILE, { errorIfNotFound: false });
   const flagText = getTextFromInput(outputOf(flagFile));
   const distance = runShortcut(text`${DISTANCE_SHORTCUT}`);
@@ -85,6 +88,8 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       now,
       today,
       setVariable(TODAY, outputOf(today)),
+      emptyText,
+      ensureFlagFile,
       flagFile,
       flagText,
       setVariable(FLAG, outputOf(flagText)),
