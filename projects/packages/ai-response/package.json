@@ -1,6 +1,6 @@
 {
   "name": "@ios-shortcuts/ai-response",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "private": true,
   "description": "Get AI suggestions for your current chat (support any chat app)",
   "dependencies": {},
