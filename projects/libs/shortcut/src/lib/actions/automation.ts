@@ -37,7 +37,7 @@ export function formatDate(input: Reference, pattern: string): Action {
 export function getFile(path: string, { errorIfNotFound = true }: { errorIfNotFound?: boolean } = {}): Action {
   return rawAction(
     'is.workflow.actions.documentpicker.open',
-    { WFFileErrorIfNotFound: errorIfNotFound, WFGetFilePath: path, WFShowFilePicker: false },
+    { WFFileErrorIfNotFound: errorIfNotFound, WFFileStorageService: 'iCloud Drive', WFGetFilePath: path, WFShowFilePicker: false },
     { outputName: 'File' },
   );
 }
@@ -48,6 +48,7 @@ export function saveFile(path: string, content: Reference, { overwrite = true }:
     WFAskWhereToSave: false,
     WFFileDestinationPath: path,
     WFInput: content,
+    WFFileStorageService: 'iCloud Drive',
     WFSaveFileOverwrite: overwrite,
   });
 }
