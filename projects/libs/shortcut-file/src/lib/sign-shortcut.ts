@@ -38,9 +38,15 @@ export async function signShortcut({ inputPath, displayName, outputPath }: SignO
   const form = new FormData();
   form.append('file', new Blob([unsigned], { type: 'application/octet-stream' }), `${displayName}.shortcut`);
 
-  const response = await fetch(SIGNING_ENDPOINT, { method: 'POST', body: form });
+  // Shortcuty's API requires a descriptive User-Agent; without one its Cloudflare front door
+  // answers CI runners with a browser challenge page instead of the API.
+  const response = await fetch(SIGNING_ENDPOINT, {
+    method: 'POST',
+    body: form,
+    headers: { 'User-Agent': 'ios-shortcuts-ci/1.0' },
+  });
   if (!response.ok) {
-    throw new Error(`Shortcuty signing failed with HTTP ${response.status}: ${await response.text()}`);
+    throw new Error(`Shortcuty signing failed with HTTP ${response.status}: ${(await response.text()).slice(0, 200)}`);
   }
 
   const payload = (await response.json()) as ShortcutyResponse;
