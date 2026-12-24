@@ -20,7 +20,7 @@ export function parseReleaseTag(tag: string): { name: string; version: string } 
  * that way up front and matches the asset GitHub serves.
  */
 export function toAssetName(displayName: string): string {
-  return `${displayName.replace(/[^\w.-]/g, '.')}.shortcut`;
+  return `${displayName.replace(/[^\p{L}\p{N}.-]/gu, '.')}.shortcut`;
 }
 
 export function toAssetUrl({

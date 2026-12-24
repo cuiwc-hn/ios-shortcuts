@@ -337,6 +337,15 @@ importers:
         specifier: workspace:*
         version: link:../../libs/updater
 
+  projects/packages/arrive-at-work:
+    devDependencies:
+      '@ios-shortcuts/builder':
+        specifier: workspace:*
+        version: link:../../libs/builder
+      '@ios-shortcuts/shortcut':
+        specifier: workspace:*
+        version: link:../../libs/shortcut
+
   projects/packages/translate-text:
     devDependencies:
       '@ios-shortcuts/ai-model':

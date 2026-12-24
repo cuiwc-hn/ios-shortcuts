@@ -1,0 +1,30 @@
+{
+  "name": "@ios-shortcuts/arrive-at-work",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weekday check: when near the company, open E-Mobile7 once a day",
+  "dependencies": {},
+  "devDependencies": {
+    "@ios-shortcuts/builder": "workspace:*",
+    "@ios-shortcuts/shortcut": "workspace:*"
+  },
+  "nx": {
+    "sourceRoot": "projects/packages/arrive-at-work/src",
+    "projectType": "application",
+    "name": "arrive-at-work",
+    "targets": {
+      "build": {},
+      "sign": {},
+      "serve": {},
+      "test": {},
+      "nx-release-publish": {
+        "options": {
+          "packageJson": "projects/packages/arrive-at-work/package.json",
+          "updateBuildableProjectDepsInPackageJson": false,
+          "updateBuildableProjectDepsInWorkspace": false,
+          "showOutputPath": true
+        }
+      }
+    }
+  }
+}

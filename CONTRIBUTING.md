@@ -35,7 +35,7 @@ Each shortcut is TypeScript. `projects/packages/<project>/src/main.ts` exports `
 
 ```bash
 pnpm exec nx run <project>:build   # writes dist/<project>/<project>.plist
-pnpm exec nx run <project>:serve   # signs it on a Mac signed into iCloud, then opens it in Shortcuts
+pnpm exec nx run <project>:serve   # signs it via Shortcuty, then opens it in Shortcuts
 ```
 
 Signed `.shortcut` files are never committed - each release carries its own (see [Releasing a Shortcut](#releasing-a-shortcut)).
@@ -51,7 +51,7 @@ pnpm run unwrap "<Shortcut Name>.shortcut"   # path from the repo root, writes d
 
 ## Releasing a Shortcut
 
-Merging to `master` cuts a `release/<project>/<version>` tag and its GitHub release. Signing needs a Mac signed into iCloud, so the signed file is attached from your Mac, never from CI:
+Merging to `master` cuts a `release/<project>/<version>` tag and its GitHub release. The **Sign & Attach Shortcut** workflow then signs it through the Shortcuty service and attaches the signed file automatically - no Mac or iCloud login needed. Note the complete shortcut file is uploaded to Shortcuty to sign, so sources must not contain secrets or personal data. To sign and attach manually instead:
 
 ```bash
 git fetch --tags

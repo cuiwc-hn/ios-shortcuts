@@ -57,7 +57,7 @@ iOS Shortcuts is a collection of shortcuts managed like software: every shortcut
 ```mermaid
 flowchart LR
   source["TypeScript source<br/>src/main.ts"] --> build["Nx build<br/>shortcut plist"]
-  build --> sign["Signed on a Mac<br/>through iCloud"]
+  build --> sign["Signed via Shortcuty<br/>in CI"]
   sign --> release["GitHub release<br/>signed .shortcut"]
   release --> phone["Your iPhone<br/>offers the update"]
 ```

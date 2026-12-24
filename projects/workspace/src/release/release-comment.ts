@@ -7,7 +7,7 @@ function toLines(output: unknown): string[] {
     .filter(Boolean);
 }
 
-/** The CONTRIBUTING runbook, filled in with the tags this release cut, ready to paste on the Mac. */
+/** The CONTRIBUTING runbook, filled in with the tags this release cut, ready to paste if signing manually. */
 export function toReleaseComment(tags: string[]): string {
   const attaches = tags.flatMap((tag) => [
     `git switch --detach ${tag}`,
@@ -16,7 +16,7 @@ export function toReleaseComment(tags: string[]): string {
   ]);
 
   return [
-    `Released ${tags.map((tag) => `\`${tag}\``).join(', ')}. Attach the signed shortcuts from a Mac signed into iCloud:`,
+    `Released ${tags.map((tag) => `\`${tag}\``).join(', ')}. The Sign & Attach workflow signs them via Shortcuty automatically; to attach manually:`,
     '',
     '```bash',
     'git fetch --tags',

@@ -1,14 +1,6 @@
-import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { isDeepStrictEqual, promisify } from 'node:util';
-import { parseShortcutPlist } from '@ios-shortcuts/shortcut-plist';
-import { isCi } from '@ios-shortcuts/utils';
-import { readSignedShortcut } from './signed-shortcut';
-
-const execFileAsync = promisify(execFile);
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 
 interface SignOptions {
   inputPath: string;
@@ -16,43 +8,60 @@ interface SignOptions {
   outputPath: string;
 }
 
+interface ShortcutyResponse {
+  success: boolean;
+  file?: {
+    content_base64: string;
+    filename: string;
+    input_sha256: string;
+    signed_sha256: string;
+    signing_mode: string;
+  };
+  error?: string;
+}
+
+const SIGNING_ENDPOINT = process.env['SHORTCUTY_SIGN_URL'] ?? 'https://sign.shortcuty.app/api/v1/sign?response=json';
+
 /**
- * Signing goes through iCloud, so it needs a Mac signed into it - never CI. The signer names the imported shortcut
- * after the file, hence the copy named after the shortcut. It also restamps `WFWorkflowClientVersion` with the
- * signing Mac's version, the one change the round-trip check allows.
+ * Signing is delegated to the Shortcuty service, which notarizes through iCloud on its own Mac.
+ * That removes the need for a local Mac signed into iCloud and lets CI sign and publish releases.
+ *
+ * Privacy: the complete unsigned shortcut is uploaded to Shortcuty. Keep secrets and personal
+ * data out of shortcut sources - use import questions or references to on-device shortcuts for
+ * anything private. The response is verified before writing: it must be an AEA1 signed archive
+ * and its reported input hash must match the file we sent.
  */
 export async function signShortcut({ inputPath, displayName, outputPath }: SignOptions): Promise<string> {
-  if (process.platform !== 'darwin') {
-    throw new Error('macOS only');
+  const unsigned = await readFile(inputPath);
+  const inputSha256 = createHash('sha256').update(unsigned).digest('hex');
+
+  const form = new FormData();
+  form.append('file', new Blob([unsigned], { type: 'application/octet-stream' }), `${displayName}.shortcut`);
+
+  const response = await fetch(SIGNING_ENDPOINT, { method: 'POST', body: form });
+  if (!response.ok) {
+    throw new Error(`Shortcuty signing failed with HTTP ${response.status}: ${await response.text()}`);
   }
 
-  if (isCi()) {
-    throw new Error('Signing needs a Mac signed into iCloud and never runs in CI');
+  const payload = (await response.json()) as ShortcutyResponse;
+  if (!payload.success || payload.file === undefined) {
+    throw new Error(`Shortcuty signing failed: ${payload.error ?? 'unknown error'}`);
+  }
+  if (payload.file.input_sha256 !== inputSha256) {
+    throw new Error('Shortcuty signed a different file than the one uploaded (input hash mismatch)');
   }
 
-  const workDir = await mkdtemp(join(tmpdir(), 'sign-shortcut-'));
-  try {
-    const unsignedPath = join(workDir, 'unsigned', `${displayName}.shortcut`);
-    const signedPath = join(workDir, 'signed', `${displayName}.shortcut`);
-    await mkdir(dirname(unsignedPath));
-    await mkdir(dirname(signedPath));
-    await copyFile(inputPath, unsignedPath);
-
-    await execFileAsync('shortcuts', ['sign', '--mode', 'anyone', '--input', unsignedPath, '--output', signedPath]);
-
-    const expected = parseShortcutPlist(await readFile(inputPath, 'utf8'));
-    const signed = await readSignedShortcut(signedPath);
-    if (!isDeepStrictEqual({ ...signed, WFWorkflowClientVersion: expected.WFWorkflowClientVersion }, expected)) {
-      throw new Error(`The signed ${displayName} differs from ${inputPath} beyond the client version`);
-    }
-
-    await mkdir(dirname(outputPath), { recursive: true });
-    await copyFile(signedPath, outputPath);
-
-    return createHash('sha256')
-      .update(await readFile(outputPath))
-      .digest('hex');
-  } finally {
-    await rm(workDir, { recursive: true, force: true });
+  const signed = Buffer.from(payload.file.content_base64, 'base64');
+  if (signed.subarray(0, 4).toString('ascii') !== 'AEA1') {
+    throw new Error('Shortcuty response is not a signed shortcut (missing AEA1 header)');
   }
+  const signedSha256 = createHash('sha256').update(signed).digest('hex');
+  if (payload.file.signed_sha256 !== signedSha256) {
+    throw new Error('Shortcuty response hash mismatch for the signed file');
+  }
+
+  await mkdir(dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, signed);
+
+  return signedSha256;
 }

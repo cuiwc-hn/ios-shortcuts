@@ -20,7 +20,7 @@ async function assertCheckedOutAt(tag: string): Promise<void> {
   }
 }
 
-/** Signs the tagged shortcut on this Mac, attaches it to its release, and has CI point shortcuts.json at it. */
+/** Signs the tagged shortcut via Shortcuty, attaches it to its release, and has CI point shortcuts.json at it. */
 export async function attachReleaseAsset(root: string, tag: string): Promise<string> {
   const { name, version } = parseReleaseTag(tag);
   await assertCheckedOutAt(tag);

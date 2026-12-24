@@ -13,6 +13,8 @@ export type MenuItem = [title: string, steps: Step[]];
 
 /** Shortcuts' code for the "is" comparison, the only one AI Response uses. */
 const CONDITION_IS = 4;
+const CONDITION_IS_LESS_THAN = 0;
+const CONDITION_CONTAINS = 99;
 
 export function comment(message: string): Action {
   return rawAction('is.workflow.actions.comment', { WFCommentActionText: message });
@@ -93,5 +95,41 @@ export function getDictionaryValue(
       WFInput: input,
     },
     { outputName: 'Dictionary Value' },
+  );
+}
+
+/** If the input text contains the given text (which may embed variable references). */
+export function ifContains(
+  input: Reference,
+  value: string | TextTemplate,
+  steps: Step[],
+  { otherwise }: { otherwise?: Step[] } = {},
+): Block {
+  return controlFlow(
+    'is.workflow.actions.conditional',
+    {
+      WFCondition: CONDITION_CONTAINS,
+      WFConditionalActionString: value,
+      WFInput: { Type: 'Variable', Variable: input },
+    },
+    [{ steps }, ...(otherwise === undefined ? [] : [{ marker: {}, steps: otherwise }])],
+  );
+}
+
+/** If the input number is less than the given number. */
+export function ifLessThan(
+  input: Reference,
+  value: number | Reference,
+  steps: Step[],
+  { otherwise }: { otherwise?: Step[] } = {},
+): Block {
+  return controlFlow(
+    'is.workflow.actions.conditional',
+    {
+      WFCondition: CONDITION_IS_LESS_THAN,
+      WFInput: { Type: 'Variable', Variable: input },
+      WFNumberValue: typeof value === 'number' ? String(value) : value,
+    },
+    [{ steps }, ...(otherwise === undefined ? [] : [{ marker: {}, steps: otherwise }])],
   );
 }
