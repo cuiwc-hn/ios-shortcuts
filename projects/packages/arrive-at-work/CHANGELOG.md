@@ -1,3 +1,13 @@
+## 0.1.6 (2026-12-24)
+
+### 🩹 Fixes
+
+- **arrive-at-work:** compare distance against a literal threshold ([f306388](https://github.com/cuiwc-hn/ios-shortcuts/commit/f306388))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.5 (2026-12-24)
 
 ### 🩹 Fixes
