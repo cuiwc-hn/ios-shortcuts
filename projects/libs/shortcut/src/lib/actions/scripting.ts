@@ -8,7 +8,6 @@ import {
   controlFlow,
   rawAction,
 } from '../step';
-import { picker } from '../references';
 
 export type MenuItem = [title: string, steps: Step[]];
 
@@ -72,7 +71,7 @@ export function ifEquals(
     'is.workflow.actions.conditional',
     {
       WFCondition: CONDITION_IS,
-      WFInput: picker(input),
+      WFInput: { Type: 'Variable', Variable: input },
       ...(typeof value === 'number' ? { WFNumberValue: String(value) } : { WFConditionalActionString: value }),
     },
     [{ steps }, ...(otherwise === undefined ? [] : [{ marker: {}, steps: otherwise }])],
@@ -111,7 +110,7 @@ export function ifContains(
     {
       WFCondition: CONDITION_CONTAINS,
       WFConditionalActionString: value,
-      WFInput: picker(input),
+      WFInput: { Type: 'Variable', Variable: input },
     },
     [{ steps }, ...(otherwise === undefined ? [] : [{ marker: {}, steps: otherwise }])],
   );
@@ -128,7 +127,7 @@ export function ifLessThan(
     'is.workflow.actions.conditional',
     {
       WFCondition: CONDITION_IS_LESS_THAN,
-      WFInput: picker(input),
+      WFInput: { Type: 'Variable', Variable: input },
       // A variable threshold must ride in a text token; a bare attachment leaves the field empty on device.
       WFNumberValue: typeof value === 'number' ? String(value) : value,
     },

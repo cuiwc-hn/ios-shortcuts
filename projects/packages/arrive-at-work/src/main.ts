@@ -6,6 +6,7 @@ import {
   currentDate,
   exit,
   formatDate,
+  getNumbersFromInput,
   getFile,
   getTextFromInput,
   ifContains,
@@ -26,7 +27,7 @@ const TODAY = variable('今天');
 const FLAG = variable('标志');
 const DISTANCE_SHORTCUT = variable('距离指令名');
 const DISTANCE = variable('距离');
-const FLAG_FILE = 'work-flag.txt';
+const FLAG_FILE = 'shortcuts/work-flag.txt';
 const TARGET_APP = 'com.weaver.emobile7';
 
 /**
@@ -47,6 +48,7 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const flagFile = getFile(FLAG_FILE, { errorIfNotFound: false });
   const flagText = getTextFromInput(outputOf(flagFile));
   const distance = runShortcut(text`${DISTANCE_SHORTCUT}`);
+  const distanceNumber = getNumbersFromInput(outputOf(distance));
 
   return createShortcut(
     {
@@ -84,7 +86,8 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       setVariable(FLAG, outputOf(flagText)),
       ifContains(FLAG, text`${TODAY}`, [exit()]),
       distance,
-      setVariable(DISTANCE, outputOf(distance)),
+      distanceNumber,
+      setVariable(DISTANCE, outputOf(distanceNumber)),
       ifLessThan(DISTANCE, 0.8, [
         showNotification({
           title: '已到公司',

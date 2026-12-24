@@ -71,3 +71,8 @@ export function appendFile(path: string, content: Reference): Action {
     { outputName: 'Appended File' },
   );
 }
+
+/** Extract numbers from input, e.g. turn a measurement distance into a plain number for comparison. */
+export function getNumbersFromInput(input: Reference): Action {
+  return rawAction('is.workflow.actions.detect.number', { WFInput: input }, { outputName: 'Numbers' });
+}
