@@ -1,3 +1,13 @@
+## 0.1.7 (2026-12-24)
+
+### 🩹 Fixes
+
+- **arrive-at-work:** use the lowercase shortcuts folder and compare distance as a number ([030bbe8](https://github.com/cuiwc-hn/ios-shortcuts/commit/030bbe8))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.6 (2026-12-24)
 
 ### 🩹 Fixes
