@@ -1,3 +1,17 @@
+## 0.2.7 (2026-12-24)
+
+### 🚀 Features
+
+- **ai-response:** pick ChatGPT or Apple Intelligence on import ([954ef32](https://github.com/cuiwc-hn/ios-shortcuts/commit/954ef32))
+
+### 🩹 Fixes
+
+- **ai-response:** ask the import question on the results count ([a9d1828](https://github.com/cuiwc-hn/ios-shortcuts/commit/a9d1828))
+
+### ❤️ Thank You
+
+- Aviv Ben Shahar
+
 ## 0.2.6 (2026-10-31)
 
 This was a version bump only for ai-response to align it with other projects, there were no code changes.

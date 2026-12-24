@@ -1,3 +1,15 @@
+## 0.2.8 (2026-12-24)
+
+### 🚀 Features
+
+- **translate-text:** ask for the target languages on import ([af60be4](https://github.com/cuiwc-hn/ios-shortcuts/commit/af60be4))
+- **translate-text:** pick ChatGPT or Apple Intelligence on import ([1f97c7e](https://github.com/cuiwc-hn/ios-shortcuts/commit/1f97c7e))
+- **translate-text:** offer updates like AI Response ([8a2b896](https://github.com/cuiwc-hn/ios-shortcuts/commit/8a2b896))
+
+### ❤️ Thank You
+
+- Aviv Ben Shahar
+
 ## 0.2.7 (2026-10-31)
 
 ### 🚀 Features
