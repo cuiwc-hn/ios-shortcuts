@@ -1,0 +1,30 @@
+{
+  "name": "@ios-shortcuts/arrive-deadline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weekday 08:28 deadline: remind if E-Mobile7 was not opened yet today",
+  "dependencies": {},
+  "devDependencies": {
+    "@ios-shortcuts/builder": "workspace:*",
+    "@ios-shortcuts/shortcut": "workspace:*"
+  },
+  "nx": {
+    "sourceRoot": "projects/packages/arrive-deadline/src",
+    "projectType": "application",
+    "name": "arrive-deadline",
+    "targets": {
+      "build": {},
+      "sign": {},
+      "serve": {},
+      "test": {},
+      "nx-release-publish": {
+        "options": {
+          "packageJson": "projects/packages/arrive-deadline/package.json",
+          "updateBuildableProjectDepsInPackageJson": false,
+          "updateBuildableProjectDepsInWorkspace": false,
+          "showOutputPath": true
+        }
+      }
+    }
+  }
+}
