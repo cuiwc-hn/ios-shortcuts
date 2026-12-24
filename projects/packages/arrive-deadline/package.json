@@ -1,6 +1,6 @@
 {
   "name": "@ios-shortcuts/arrive-deadline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Weekday 08:28 deadline: remind if E-Mobile7 was not opened yet today",
   "dependencies": {},
