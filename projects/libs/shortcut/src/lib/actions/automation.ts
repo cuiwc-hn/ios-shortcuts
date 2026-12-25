@@ -18,7 +18,7 @@ export function vibrate(): Action {
 }
 
 export function currentDate(): Action {
-  return rawAction('is.workflow.actions.date', { WFDateActionMode: 'Current Date' }, { outputName: 'Current Date' });
+  return rawAction('is.workflow.actions.date', { WFDateActionMode: 'Current Date' }, { outputName: 'Date' });
 }
 
 /** Format a date with a custom pattern such as `yyyy-MM-dd`. */
