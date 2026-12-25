@@ -1,0 +1,30 @@
+{
+  "name": "@ios-shortcuts/arrive-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stable launcher: automations point here, runs 到公司检查 by name",
+  "dependencies": {},
+  "devDependencies": {
+    "@ios-shortcuts/builder": "workspace:*",
+    "@ios-shortcuts/shortcut": "workspace:*"
+  },
+  "nx": {
+    "sourceRoot": "projects/packages/arrive-launcher/src",
+    "projectType": "application",
+    "name": "arrive-launcher",
+    "targets": {
+      "build": {},
+      "sign": {},
+      "serve": {},
+      "test": {},
+      "nx-release-publish": {
+        "options": {
+          "packageJson": "projects/packages/arrive-launcher/package.json",
+          "updateBuildableProjectDepsInPackageJson": false,
+          "updateBuildableProjectDepsInWorkspace": false,
+          "showOutputPath": true
+        }
+      }
+    }
+  }
+}

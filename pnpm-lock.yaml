@@ -355,6 +355,15 @@ importers:
         specifier: workspace:*
         version: link:../../libs/shortcut
 
+  projects/packages/arrive-launcher:
+    devDependencies:
+      '@ios-shortcuts/builder':
+        specifier: workspace:*
+        version: link:../../libs/builder
+      '@ios-shortcuts/shortcut':
+        specifier: workspace:*
+        version: link:../../libs/shortcut
+
   projects/packages/flag-check:
     devDependencies:
       '@ios-shortcuts/builder':
