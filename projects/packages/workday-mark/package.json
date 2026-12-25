@@ -1,0 +1,30 @@
+{
+  "name": "@ios-shortcuts/workday-mark",
+  "version": "0.1.6",
+  "private": true,
+  "description": "Submodule: appends today date to the flag file",
+  "dependencies": {},
+  "devDependencies": {
+    "@ios-shortcuts/builder": "workspace:*",
+    "@ios-shortcuts/shortcut": "workspace:*"
+  },
+  "nx": {
+    "sourceRoot": "projects/packages/workday-mark/src",
+    "projectType": "application",
+    "name": "workday-mark",
+    "targets": {
+      "build": {},
+      "sign": {},
+      "serve": {},
+      "test": {},
+      "nx-release-publish": {
+        "options": {
+          "packageJson": "projects/packages/workday-mark/package.json",
+          "updateBuildableProjectDepsInPackageJson": false,
+          "updateBuildableProjectDepsInWorkspace": false,
+          "showOutputPath": true
+        }
+      }
+    }
+  }
+}

@@ -397,6 +397,24 @@ importers:
         specifier: workspace:*
         version: link:../../libs/updater
 
+  projects/packages/workday-check:
+    devDependencies:
+      '@ios-shortcuts/builder':
+        specifier: workspace:*
+        version: link:../../libs/builder
+      '@ios-shortcuts/shortcut':
+        specifier: workspace:*
+        version: link:../../libs/shortcut
+
+  projects/packages/workday-mark:
+    devDependencies:
+      '@ios-shortcuts/builder':
+        specifier: workspace:*
+        version: link:../../libs/builder
+      '@ios-shortcuts/shortcut':
+        specifier: workspace:*
+        version: link:../../libs/shortcut
+
   projects/workspace:
     dependencies:
       '@ios-shortcuts/builder':

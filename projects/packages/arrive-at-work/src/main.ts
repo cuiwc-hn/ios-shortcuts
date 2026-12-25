@@ -23,6 +23,7 @@ import {
 } from '@ios-shortcuts/shortcut';
 
 const FLAG_STATE = variable('今日状态');
+const WORKDAY_STATE = variable('工作日状态');
 const DISTANCE_SHORTCUT = variable('距离指令名');
 const DISTANCE = variable('距离');
 const TARGET_APP = 'com.weaver.emobile7';
@@ -38,6 +39,7 @@ const TARGET_APP = 'com.weaver.emobile7';
  */
 export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const distanceShortcutName = textAction('获取离公司距离');
+  const workdayCheck = runShortcut('检查今日工作日');
   const flagCheck = runShortcut('检查今日已执行');
   const distance = runShortcut(text`${DISTANCE_SHORTCUT}`);
   const distanceNumber = getNumbersFromInput(outputOf(distance));
@@ -68,6 +70,9 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       comment(`到公司检查 v${version}：工作日 8:15-8:27 每 2 分钟触发；到公司后打开 E-Mobile7，每天只成功一次。`),
       distanceShortcutName,
       setVariable(DISTANCE_SHORTCUT, outputOf(distanceShortcutName)),
+      workdayCheck,
+      setVariable(WORKDAY_STATE, outputOf(workdayCheck)),
+      ifEquals(WORKDAY_STATE, '非工作日', [exit()]),
       flagCheck,
       setVariable(FLAG_STATE, outputOf(flagCheck)),
       ifEquals(FLAG_STATE, '已执行', [exit()]),

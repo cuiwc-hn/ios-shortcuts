@@ -14,6 +14,7 @@ import {
 } from '@ios-shortcuts/shortcut';
 
 const FLAG_STATE = variable('今日状态');
+const WORKDAY_STATE = variable('工作日状态');
 const TARGET_APP = 'com.weaver.emobile7';
 
 /**
@@ -24,6 +25,7 @@ const TARGET_APP = 'com.weaver.emobile7';
  * try opening E-Mobile7 once more.
  */
 export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
+  const workdayCheck = runShortcut('检查今日工作日');
   const flagCheck = runShortcut('检查今日已执行');
 
   return createShortcut(
@@ -42,6 +44,9 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
     },
     [
       comment(`到公司截止提醒 v${version}：工作日 8:28 触发；调用检查今日已执行，今天还没成功就提醒并再试一次。`),
+      workdayCheck,
+      setVariable(WORKDAY_STATE, outputOf(workdayCheck)),
+      ifEquals(WORKDAY_STATE, '非工作日', [exit()]),
       flagCheck,
       setVariable(FLAG_STATE, outputOf(flagCheck)),
       ifEquals(FLAG_STATE, '已执行', [exit()]),
