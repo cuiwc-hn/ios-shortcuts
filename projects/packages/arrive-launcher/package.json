@@ -1,6 +1,6 @@
 {
   "name": "@ios-shortcuts/arrive-launcher",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Stable launcher: automations point here, runs 到公司检查 by name",
   "dependencies": {},
