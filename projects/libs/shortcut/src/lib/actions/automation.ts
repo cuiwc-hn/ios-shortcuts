@@ -29,7 +29,7 @@ export function formatDate(input: Reference, pattern: string): Action {
       // WFDate is a text-token string, not a bare attachment, and the custom pattern
       // lives in WFDateFormatString with WFDateFormat set to the literal 'Custom'.
       WFDate: { [TOKEN]: 'text', segments: [input] },
-      WFDateFormat: 'Custom',
+      WFDateFormat: pattern,
       WFDateFormatString: pattern,
       WFDateFormatStyle: 'Custom',
     },
@@ -70,7 +70,7 @@ export function appendFile(path: string, content: Reference): Action {
     'is.workflow.actions.file.append',
     {
       WFAppendFileWriteMode: 'Append',
-      WFAppendOnNewLine: false,
+      WFAppendOnNewLine: true,
       WFFilePath: path,
       WFFileStorageService: 'iCloud Drive',
       WFInput: content,

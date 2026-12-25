@@ -53,8 +53,8 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       flagFile,
       flagText,
       setVariable(FLAG, outputOf(flagText)),
-      ifContains(FLAG, text`${TODAY}`, [stopAndOutput(text`已执行`)]),
-      stopAndOutput(text`未执行`),
+      ifContains(FLAG, text`${TODAY}`, [stopAndOutput('已执行')]),
+      stopAndOutput('未执行'),
     ],
   );
 }

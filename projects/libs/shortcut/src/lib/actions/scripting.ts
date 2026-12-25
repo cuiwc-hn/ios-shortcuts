@@ -83,7 +83,7 @@ export function exit(): Action {
 }
 
 /** Stop and Output: ends the shortcut, returning the value to a calling shortcut. */
-export function stopAndOutput(value: TextTemplate): Action {
+export function stopAndOutput(value: string): Action {
   return rawAction('is.workflow.actions.output', { WFOutput: value });
 }
 
