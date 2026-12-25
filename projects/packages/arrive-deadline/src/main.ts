@@ -21,9 +21,7 @@ import {
 
 const TODAY = variable('今天');
 const FLAG = variable('标志');
-// Save File resolves its destination inside the Shortcuts folder, while Get/Append resolve
-// from the iCloud Drive root, so the flag written as shortcuts/work-flag.txt is read back here.
-const FLAG_FILE = 'Shortcuts/shortcuts/work-flag.txt';
+const FLAG_FILE = 'shortcuts/work-flag.txt';
 const TARGET_APP = 'com.weaver.emobile7';
 
 /**

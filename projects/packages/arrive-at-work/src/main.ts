@@ -14,7 +14,6 @@ import {
   openApp,
   outputOf,
   runShortcut,
-  saveFile,
   setVariable,
   showNotification,
   text,
@@ -35,8 +34,9 @@ const TARGET_APP = 'com.weaver.emobile7';
  *
  * The company location never enters this file: distance comes from the user's own on-device
  * shortcut, referenced by name (an import question), so the file is safe to sign remotely.
- * The executed flag is written only after Open App, so a locked phone - where opening an app
- * fails and stops the shortcut - leaves the flag unwritten and the next trigger retries.
+ * The flag is appended before Open App: switching to the app can suspend the shortcut, so a
+ * write after it may never run (observed 2026-12-25). A locked phone then still has the flag,
+ * and the 08:28 deadline reminder is the safety net for that case.
  */
 export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const distanceShortcutName = textAction('获取离公司距离');
@@ -94,9 +94,9 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
           body: '正在打开 E-Mobile7；若手机锁屏请解锁，2 分钟后自动重试。',
         }),
         vibrate(),
-        openApp(TARGET_APP),
         todayText,
-        saveFile(FLAG_FILE, outputOf(todayText)),
+        appendFile(FLAG_FILE, outputOf(todayText)),
+        openApp(TARGET_APP),
       ]),
     ],
   );
