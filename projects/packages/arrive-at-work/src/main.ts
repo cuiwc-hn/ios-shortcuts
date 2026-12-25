@@ -9,7 +9,7 @@ import {
   getNumbersFromInput,
   getFile,
   getTextFromInput,
-  ifContains,
+  ifEquals,
   ifLessThan,
   openApp,
   outputOf,
@@ -22,11 +22,9 @@ import {
   vibrate,
 } from '@ios-shortcuts/shortcut';
 
-const TODAY = variable('今天');
-const FLAG = variable('标志');
+const FLAG_STATE = variable('今日状态');
 const DISTANCE_SHORTCUT = variable('距离指令名');
 const DISTANCE = variable('距离');
-const FLAG_FILE = 'shortcuts/work-flag.txt';
 const TARGET_APP = 'com.weaver.emobile7';
 
 /**
@@ -40,13 +38,7 @@ const TARGET_APP = 'com.weaver.emobile7';
  */
 export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const distanceShortcutName = textAction('获取离公司距离');
-  const todayText = textAction(text`${TODAY}`);
-  const now = currentDate();
-  const today = formatDate(outputOf(now), 'yyyy-MM-dd');
-  const emptyText = textAction('');
-  const ensureFlagFile = appendFile(FLAG_FILE, outputOf(emptyText));
-  const flagFile = getFile(FLAG_FILE, { errorIfNotFound: false });
-  const flagText = getTextFromInput(outputOf(flagFile));
+  const flagCheck = runShortcut('检查今日已执行');
   const distance = runShortcut(text`${DISTANCE_SHORTCUT}`);
   const distanceNumber = getNumbersFromInput(outputOf(distance));
 
@@ -76,15 +68,9 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       comment(`到公司检查 v${version}：工作日 8:15-8:27 每 2 分钟触发；到公司后打开 E-Mobile7，每天只成功一次。`),
       distanceShortcutName,
       setVariable(DISTANCE_SHORTCUT, outputOf(distanceShortcutName)),
-      now,
-      today,
-      setVariable(TODAY, outputOf(today)),
-      emptyText,
-      ensureFlagFile,
-      flagFile,
-      flagText,
-      setVariable(FLAG, outputOf(flagText)),
-      ifContains(FLAG, text`${TODAY}`, [exit()]),
+      flagCheck,
+      setVariable(FLAG_STATE, outputOf(flagCheck)),
+      ifEquals(FLAG_STATE, '已执行', [exit()]),
       distance,
       distanceNumber,
       setVariable(DISTANCE, outputOf(distanceNumber)),
@@ -94,8 +80,7 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
           body: '正在打开 E-Mobile7；若手机锁屏请解锁，2 分钟后自动重试。',
         }),
         vibrate(),
-        todayText,
-        appendFile(FLAG_FILE, outputOf(todayText)),
+        runShortcut('标记今日已执行'),
         openApp(TARGET_APP),
       ]),
     ],
