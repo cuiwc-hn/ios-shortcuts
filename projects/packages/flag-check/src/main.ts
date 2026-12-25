@@ -28,8 +28,6 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
   const ensureFlagFile = appendFile(FLAG_FILE, outputOf(emptyText));
   const flagFile = getFile(FLAG_FILE, { errorIfNotFound: false });
   const flagText = getTextFromInput(outputOf(flagFile));
-  const doneText = textAction('已执行');
-  const notDoneText = textAction('未执行');
 
   return createShortcut(
     {
@@ -55,9 +53,8 @@ export function shortcut({ version }: ShortcutContext): ShortcutWorkflow {
       flagFile,
       flagText,
       setVariable(FLAG, outputOf(flagText)),
-      ifContains(FLAG, text`${TODAY}`, [doneText, stopAndOutput(outputOf(doneText))]),
-      notDoneText,
-      stopAndOutput(outputOf(notDoneText)),
+      ifContains(FLAG, text`${TODAY}`, [stopAndOutput(text`已执行`)]),
+      stopAndOutput(text`未执行`),
     ],
   );
 }
