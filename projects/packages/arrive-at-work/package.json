@@ -1,6 +1,6 @@
 {
   "name": "@ios-shortcuts/arrive-at-work",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "description": "Weekday check: when near the company, open E-Mobile7 once a day",
   "dependencies": {},

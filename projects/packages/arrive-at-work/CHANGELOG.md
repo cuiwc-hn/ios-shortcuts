@@ -1,3 +1,7 @@
+## 0.1.10 (2026-12-25)
+
+This was a version bump only for arrive-at-work to align it with other projects, there were no code changes.
+
 ## 0.1.9 (2026-12-25)
 
 ### 🩹 Fixes
