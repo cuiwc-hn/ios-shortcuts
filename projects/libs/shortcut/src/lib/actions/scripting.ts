@@ -82,6 +82,11 @@ export function exit(): Action {
   return rawAction('is.workflow.actions.exit', {});
 }
 
+/** Stop and Output: ends the shortcut, returning the value to a calling shortcut. */
+export function stopAndOutput(value: Reference): Action {
+  return rawAction('is.workflow.actions.output', { WFOutput: value });
+}
+
 export function getDictionaryValue(
   input: Reference,
   key: string | TextTemplate,

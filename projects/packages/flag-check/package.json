@@ -1,0 +1,30 @@
+{
+  "name": "@ios-shortcuts/flag-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Submodule: outputs 已执行/未执行 for today flag",
+  "dependencies": {},
+  "devDependencies": {
+    "@ios-shortcuts/builder": "workspace:*",
+    "@ios-shortcuts/shortcut": "workspace:*"
+  },
+  "nx": {
+    "sourceRoot": "projects/packages/flag-check/src",
+    "projectType": "application",
+    "name": "flag-check",
+    "targets": {
+      "build": {},
+      "sign": {},
+      "serve": {},
+      "test": {},
+      "nx-release-publish": {
+        "options": {
+          "packageJson": "projects/packages/flag-check/package.json",
+          "updateBuildableProjectDepsInPackageJson": false,
+          "updateBuildableProjectDepsInWorkspace": false,
+          "showOutputPath": true
+        }
+      }
+    }
+  }
+}
