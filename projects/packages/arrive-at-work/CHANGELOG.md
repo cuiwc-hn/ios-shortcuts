@@ -1,3 +1,13 @@
+## 0.1.9 (2026-12-25)
+
+### 🩹 Fixes
+
+- **arrive-at-work:** append the flag before opening the app ([49ab8f9](https://github.com/cuiwc-hn/ios-shortcuts/commit/49ab8f9))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.8 (2026-12-24)
 
 This was a version bump only for arrive-at-work to align it with other projects, there were no code changes.
