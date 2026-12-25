@@ -1,3 +1,7 @@
+## 0.2.16 (2026-12-25)
+
+This was a version bump only for translate-text to align it with other projects, there were no code changes.
+
 ## 0.2.15 (2026-12-25)
 
 This was a version bump only for translate-text to align it with other projects, there were no code changes.
