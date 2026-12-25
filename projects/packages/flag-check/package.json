@@ -1,6 +1,6 @@
 {
   "name": "@ios-shortcuts/flag-check",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Submodule: outputs 已执行/未执行 for today flag",
   "dependencies": {},
