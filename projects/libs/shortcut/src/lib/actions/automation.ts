@@ -1,4 +1,4 @@
-import { type Action, type Reference, type TextTemplate, rawAction } from '../step';
+import { TOKEN, type Action, type Reference, type TextTemplate, rawAction } from '../step';
 
 /** Open an app by bundle identifier, e.g. `com.weaver.emobile7`. Fails while the device is locked. */
 export function openApp(bundleId: string): Action {
@@ -25,7 +25,14 @@ export function currentDate(): Action {
 export function formatDate(input: Reference, pattern: string): Action {
   return rawAction(
     'is.workflow.actions.format.date',
-    { WFDate: input, WFDateFormat: pattern, WFDateFormatStyle: 'Custom' },
+    {
+      // WFDate is a text-token string, not a bare attachment, and the custom pattern
+      // lives in WFDateFormatString with WFDateFormat set to the literal 'Custom'.
+      WFDate: { [TOKEN]: 'text', segments: [input] },
+      WFDateFormat: 'Custom',
+      WFDateFormatString: pattern,
+      WFDateFormatStyle: 'Custom',
+    },
     { outputName: 'Formatted Date' },
   );
 }
