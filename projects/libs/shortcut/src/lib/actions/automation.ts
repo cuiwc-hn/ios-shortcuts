@@ -10,7 +10,15 @@ export function openApp(bundleId: string): Action {
  * (such as one holding a private location) keeps that data out of this shortcut's file.
  */
 export function runShortcut(name: string | TextTemplate): Action {
-  return rawAction('is.workflow.actions.runworkflow', { WFWorkflowName: name }, { outputName: 'Shortcut Result' });
+  return rawAction(
+    'is.workflow.actions.runworkflow',
+    {
+      WFWorkflowName: name,
+      // On-device Shortcuts also stores a WFWorkflow reference alongside the name.
+      ...(typeof name === 'string' ? { WFWorkflow: { workflowName: name, isSelf: false } } : {}),
+    },
+    { outputName: 'Shortcut Result' },
+  );
 }
 
 export function vibrate(): Action {
