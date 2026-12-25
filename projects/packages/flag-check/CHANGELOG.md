@@ -1,3 +1,13 @@
+## 0.1.6 (2026-12-25)
+
+### 🩹 Fixes
+
+- **shortcut:** match on-device serialization for date format, output and append ([7ce99fa](https://github.com/cuiwc-hn/ios-shortcuts/commit/7ce99fa))
+
+### ❤️ Thank You
+
+- cuiwc-hn
+
 ## 0.1.5 (2026-12-25)
 
 This was a version bump only for flag-check to align it with other projects, there were no code changes.
